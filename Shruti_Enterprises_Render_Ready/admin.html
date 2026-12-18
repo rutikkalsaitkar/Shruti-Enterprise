@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shruti Enterprises | Website Studio</title>
+<style>
+/* ---------- Studio theme: independent of the public website CSS ---------- */
+:root{--navy:#0b2345;--blue:#194a8c;--blue-soft:#e8eff9;--ink:#152943;--muted:#64748b;--line:#dde4ed;--bg:#f3f6fa;--white:#fff;--rail:66px;--sidebar:300px;--head:66px}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg);height:100dvh;overflow:hidden}
+button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #9ac5ff;outline-offset:2px}
+[hidden]{display:none!important}h1,h2,h3,p{margin:0}img{display:block;max-width:100%}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid transparent;border-radius:6px;min-height:36px;padding:8px 12px;background:#edf1f6;color:var(--ink);font-weight:700;line-height:1.2;white-space:nowrap}
+button:hover,.btn:hover{filter:brightness(.96)}.primary{background:var(--blue);border-color:var(--blue);color:#fff}.outline{background:#fff;border-color:var(--line)}.quiet{background:transparent;border-color:transparent;color:var(--muted)}.danger{color:#a43333;background:#fff3f2;border-color:#f7d9d5}.icon-btn{width:32px;min-height:32px;padding:0;font-size:17px}
+header{height:var(--head);display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:#fff;border-bottom:1px solid var(--line);gap:15px;position:relative;z-index:10}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}.brand-mark{width:36px;height:36px;border-radius:8px;background:var(--navy);color:white;font-weight:800;display:grid;place-items:center;letter-spacing:-.05em}.brand b{display:block;font-size:15px;white-space:nowrap}.brand small{color:var(--muted);font-size:11px}
+.header-actions{display:flex;gap:9px;align-items:center}.save-status{font-size:12px;color:var(--muted);white-space:nowrap;display:flex;gap:6px;align-items:center}.dot{width:8px;height:8px;border-radius:50%;background:#8292a9}.dot.ready{background:#229b65}.dot.dirty{background:#e29d2d}.dot.error{background:#c64e42}
+.shell{height:calc(100dvh - var(--head));display:grid;grid-template-columns:var(--rail) var(--sidebar) minmax(0,1fr);overflow:hidden}
+.shell.wide{grid-template-columns:var(--rail) 0 minmax(0,1fr)}.shell.wide .sidebar{display:none}
+.rail{background:var(--navy);color:#d6e2ef;display:flex;flex-direction:column;align-items:center;padding:13px 7px;gap:7px}
+.rail button{width:52px;min-height:57px;display:flex;flex-direction:column;background:transparent;color:#d6e2ef;border:0;border-radius:8px;padding:7px 2px;gap:5px;font-size:10px;font-weight:600;white-space:normal}
+.rail button span{font-size:20px;line-height:1}.rail button[aria-selected=true]{background:#294a74;color:#fff}.rail button:hover{background:#1c3a61}.rail .spacer{flex:1}
+.sidebar{background:#fff;border-right:1px solid var(--line);min-width:0;display:flex;flex-direction:column;overflow:hidden}
+.panel-title{padding:18px 16px 15px;border-bottom:1px solid var(--line);flex:none;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.panel-title h2{font-size:16px;letter-spacing:-.02em}.panel-title p{font-size:12px;color:var(--muted);margin-top:4px}.sidebar-body{overflow:auto;flex:1;padding:16px}
+.panel-foot{padding:12px 16px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+.field{display:block;margin-bottom:16px}.field>span,.field legend{display:block;font-weight:700;font-size:12px;margin-bottom:6px}.field small{display:block;color:var(--muted);font-size:11px;margin-top:6px}
+input:not([type=checkbox]):not([type=color]):not([type=range]),textarea,select{width:100%;display:block;border:1px solid #cfd9e5;background:#fff;border-radius:5px;padding:10px 11px;min-width:0;color:var(--ink)}
+textarea{resize:vertical;min-height:84px}input[type=color]{border:1px solid var(--line);border-radius:5px;padding:3px;width:42px;height:38px;background:white;flex:none}input[type=checkbox]{accent-color:var(--blue);width:17px;height:17px;flex:none}input[type=range]{accent-color:var(--blue);width:100%;margin:10px 0}
+.row{display:flex;align-items:center;gap:8px}.row>*{min-width:0}.grow{flex:1}.stack{display:grid;gap:10px}.mini-note{background:#f4f7fb;border:1px solid var(--line);padding:11px;border-radius:6px;font-size:12px;color:var(--muted);margin:10px 0 16px}.mini-note strong{color:var(--ink)}.group-title{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:#536881;margin:20px 0 11px}
+.media-card,.list-item{border:1px solid var(--line);border-radius:7px;padding:10px;margin-bottom:10px;background:#fff}
+.media-card strong{font-size:12px}.thumb{height:108px;width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:5px;background:#eff3f8;margin:8px 0;border:1px solid #e3eaf2}.thumb img{height:100%;width:100%;object-fit:contain}.thumb span{font-size:12px;color:var(--muted);padding:8px;text-align:center}
+.media-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.media-actions button{font-size:11px;min-height:29px;padding:6px 8px}
+.list-item .row .icon-btn{width:28px;min-height:28px;font-size:13px}.list-item .row input[type=text]{padding:7px 8px;font-size:12px}
+.section-row{display:flex;align-items:center;gap:9px;padding:10px 8px;border:1px solid var(--line);border-radius:6px;margin-bottom:7px}.section-row .section-name{flex:1;min-width:0;font-size:12px;font-weight:700}.section-row button{width:24px;min-height:24px;font-size:12px;padding:0}
+.empty{color:var(--muted);font-size:12px;padding:20px 12px;text-align:center;border:1px dashed #c8d4e1;border-radius:6px}
+/* ---------- Live canvas: full height, viewport accurate scaling ---------- */
+.work{display:flex;flex-direction:column;min-width:0;min-height:0;position:relative;overflow:hidden}
+.toolbar{min-height:52px;flex:none;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:7px 14px;gap:8px}
+.toolbar .row{gap:6px}.device-switch{display:flex;border:1px solid var(--line);background:#f7f9fc;padding:3px;border-radius:7px;gap:2px}.device-switch button{min-height:29px;padding:5px 10px;background:transparent;color:#52657d;font-size:12px}.device-switch button.active{background:#fff;color:var(--blue);box-shadow:0 1px 4px #122d4e15}
+.canvas{flex:1;min-height:0;min-width:0;position:relative;overflow:hidden;background:radial-gradient(#b7c5d5 0.6px,transparent 0.6px) 0 0/16px 16px,#e7edf4;padding:14px;display:flex;align-items:center;justify-content:center}
+.viewport{position:relative;background:#fff;border:1px solid #c8d4e1;border-radius:6px;box-shadow:0 10px 30px #1a365a20;overflow:hidden;flex:none}
+iframe{border:0;display:block;transform-origin:top left;background:#fff}
+.canvas-loading{position:absolute;inset:0;display:grid;place-items:center;background:#e7edf4ee;color:var(--muted);z-index:3;text-align:center;padding:20px}
+.canvas-meta{font-size:11px;color:var(--muted);white-space:nowrap}
+.inspector{width:min(285px,calc(100% - 28px));position:absolute;top:24px;right:24px;z-index:5;background:#fff;border:1px solid #c5d3e1;border-radius:9px;box-shadow:0 12px 40px rgba(10,35,69,.2);max-height:calc(100% - 48px);display:flex;flex-direction:column;overflow:hidden}
+.inspector-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--navy);color:white;gap:8px}.inspector-head h3{font-size:13px;overflow-wrap:anywhere}.inspector-head button{background:#ffffff22;color:#fff}.inspector-body{padding:14px;overflow:auto}.inspector-body .field:last-child{margin-bottom:0}
+.inspector-tip{font-size:11px;color:var(--muted);margin-top:8px}.preview-only{font-size:11px;margin:14px 0 7px;color:#895a1b;background:#fffaed;border:1px solid #f5dfac;border-radius:4px;padding:7px 8px}
+.toasts{position:fixed;bottom:15px;right:18px;z-index:30;max-width:min(420px,calc(100vw - 36px));pointer-events:none}.toast{padding:12px 15px;background:var(--navy);color:white;box-shadow:0 6px 22px #10233d30;border-radius:7px;white-space:pre-wrap;margin-top:6px;font-size:13px}.toast.error{background:#8d2d2d}
+/* ---------- Enquiry workspace ---------- */
+.enquiries{height:100%;overflow:auto;padding:25px 28px}.enq-head{display:flex;justify-content:space-between;align-items:start;gap:16px;margin-bottom:22px}.enq-head h1{font-size:24px;letter-spacing:-.03em}.enq-head p{font-size:13px;color:var(--muted);margin-top:5px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}.metric{background:#fff;border:1px solid var(--line);border-radius:8px;padding:15px}.metric span{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;color:var(--navy);font-size:27px;line-height:1.2;margin-top:8px}
+.enq-filters{display:flex;gap:10px;margin-bottom:12px}.enq-filters input{flex:1}.enq-filters select{max-width:160px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:7px;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:12px}th,td{text-align:left;padding:13px;vertical-align:top;border-bottom:1px solid #e6ebf1}th{background:#f7f9fc;color:var(--muted);font-weight:700;white-space:nowrap}td{max-width:240px;overflow-wrap:anywhere}td strong{display:block;color:var(--ink)}td small{color:var(--muted)}td select{min-width:108px;font-size:12px;padding:7px 9px}
+.table-wrap .empty{border:0;margin:12px}.detail-dialog{width:min(680px,calc(100vw - 30px));max-height:90vh;padding:0;border:1px solid var(--line);border-radius:9px;color:var(--ink)}.detail-dialog::backdrop{background:#061b36a9}.detail-top{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.detail-content{padding:18px;overflow-wrap:anywhere}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}.detail-grid small{display:block;color:var(--muted);font-weight:700;font-size:11px}.detail-grid div{white-space:pre-wrap}
+@media(max-width:1080px){:root{--sidebar:265px}.save-status{display:none}.toolbar .canvas-meta{display:none}.toolbar .refresh-text{display:none}}
+@media(max-width:760px){:root{--head:60px;--rail:54px;--sidebar:260px}header{padding:0 10px}.brand-mark{width:32px;height:32px}.brand b{font-size:13px}.brand small{display:none}.header-actions{gap:5px}.header-actions .outline{display:none}.header-actions button,.header-actions a{font-size:12px;padding:8px 10px}.rail{padding:8px 3px}.rail button{width:46px;min-height:51px;font-size:9px}.shell,.shell.wide{grid-template-columns:var(--rail) minmax(0,1fr)}.sidebar{position:absolute;left:var(--rail);top:var(--head);bottom:0;width:min(var(--sidebar),calc(100vw - 75px));z-index:8;box-shadow:8px 0 20px #0d234520}.shell.wide .sidebar{display:none}.toolbar{padding:6px 7px;flex-wrap:wrap}.device-switch button{font-size:11px;padding:4px 7px}.toolbar .fit-label{display:none}.canvas{padding:8px}.inspector{right:12px;top:12px;max-height:calc(100% - 24px)}.enquiries{padding:16px 10px}.enq-head{flex-direction:column}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.enq-filters{flex-wrap:wrap}.enq-filters select{max-width:none}.header-actions #reset-draft{display:none}}
+</style>
+</head>
+<body>
+<!-- The Flask app renders this template and injects the existing CSRF token.
+     This replacement deliberately uses the existing API routes and does not alter app.py. -->
+<header>
+  <div class="brand"><div class="brand-mark" aria-hidden="true">SE</div><div><b>Shruti Enterprises</b><small>Website Studio</small></div></div>
+  <div class="header-actions">
+    <div class="save-status" role="status"><span class="dot" id="save-dot"></span><span id="save-status">Connecting…</span></div>
+    <button class="outline" id="reset-draft" type="button" disabled>Discard draft</button>
+    <a class="btn outline" href="/" target="_blank" rel="noopener">Open website ↗</a>
+    <button class="primary" id="publish" type="button" disabled>Save &amp; publish</button><form action="/admin/logout" method="post" style="margin:0"><input type="hidden" name="csrf" value="{{ token }}"><button class="outline" type="submit">Sign out</button></form>
+  </div>
+</header>
+<div class="shell" id="shell">
+  <nav class="rail" aria-label="Studio navigation">
+    <button type="button" data-tab="content" aria-selected="true"><span aria-hidden="true">Aa</span>Content</button>
+    <button type="button" data-tab="media" aria-selected="false"><span aria-hidden="true">▧</span>Media</button>
+    <button type="button" data-tab="services" aria-selected="false"><span aria-hidden="true">▦</span>Services</button>
+    <button type="button" data-tab="sections" aria-selected="false"><span aria-hidden="true">☷</span>Sections</button>
+    <button type="button" data-tab="theme" aria-selected="false"><span aria-hidden="true">◐</span>Theme</button>
+    <button type="button" data-tab="enquiries" aria-selected="false"><span aria-hidden="true">✉</span>Enquiries</button>
+    <div class="spacer"></div><button id="sidebar-toggle" type="button" title="Toggle settings sidebar"><span aria-hidden="true">⊟</span>Sidebar</button>
+  </nav>
+  <aside class="sidebar" id="sidebar">
+    <div class="panel-title"><div><h2 id="panel-title">Website content</h2><p id="panel-subtitle">Edit the public website.</p></div><button class="icon-btn quiet" type="button" id="sidebar-close" aria-label="Close settings">×</button></div>
+    <div class="sidebar-body" id="panel-body"><p class="muted">Loading settings…</p></div>
+    <div class="panel-foot">{% if demo %}Demo mode: changes and enquiries may reset when hosting restarts.{% else %}Changes stay in your draft until you publish.{% endif %}</div>
+  </aside>
+  <main class="work" id="editor">
+    <div class="toolbar">
+      <div class="row"><div class="device-switch" role="group" aria-label="Preview device">
+        <button type="button" class="active" data-width="1440">Desktop</button><button type="button" data-width="768">Tablet</button><button type="button" data-width="390">Mobile</button>
+      </div><span id="canvas-meta" class="canvas-meta">1440 px</span></div>
+      <div class="row">
+        <button type="button" class="outline" id="refresh-preview" title="Refresh draft preview"><span aria-hidden="true">↻</span><span class="refresh-text">Refresh</span></button>
+        <button type="button" class="outline" id="edit-toggle" aria-pressed="true">Edit on</button>
+        <button type="button" class="outline" id="expand-preview" title="Maximize preview">⛶ <span class="fit-label">Expand</span></button>
+      </div>
+    </div>
+    <div class="canvas" id="canvas">
+      <div class="viewport" id="viewport"><iframe id="frame" title="Live website draft" src="about:blank"></iframe></div>
+      <div class="canvas-loading" id="canvas-loading">Loading the Corporate Engineering website…</div>
+      <aside class="inspector" id="inspector" hidden aria-label="Selected element settings">
+        <div class="inspector-head"><h3 id="inspector-title">Edit element</h3><button type="button" class="icon-btn" id="inspector-close" aria-label="Close element editor">×</button></div>
+        <div class="inspector-body" id="inspector-body"></div>
+      </aside>
+    </div>
+  </main>
+  <main class="work" id="enquiry-work" hidden>
+    <div class="enquiries">
+      <div class="enq-head"><div><h1>Customer enquiries</h1><p>Review requirements and download submitted drawings.</p></div><div class="row"><button type="button" id="refresh-enquiries" class="outline">Refresh</button><button type="button" id="export-enquiries" class="primary">Export CSV</button></div></div>
+      <div class="metrics" id="metrics"></div>
+      <div class="enq-filters"><input id="enquiry-search" aria-label="Search enquiries" placeholder="Search name, company, email, service…"><select id="enquiry-filter" aria-label="Filter by status"><option value="">All statuses</option><option>New</option><option>In progress</option><option>Closed</option></select></div>
+      <div class="table-wrap" id="enquiry-list"><div class="empty">Open Enquiries to view submitted records.</div></div>
+    </div>
+  </main>
+</div>
+<dialog class="detail-dialog" id="enquiry-detail"><div class="detail-top"><h3>Enquiry details</h3><button class="icon-btn quiet" id="detail-close" type="button" aria-label="Close details">×</button></div><div class="detail-content" id="detail-content"></div></dialog>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script>
+'use strict';
+/* SECTION 1 — Existing backend contract and draft state.
+   Do not replace the database or configuration file. Unknown configuration
+   properties are deliberately carried through on every save. */
+const token={{ token|tojson }};
+const headers={'Content-Type':'application/json','X-CSRF':token};
+const $=id=>document.getElementById(id);
+const clone=v=>JSON.parse(JSON.stringify(v));
+const SECTION_LABELS={about:'About company',services:'Capabilities',infrastructure:'Facilities',portfolio:'Product portfolio',quote:'Request a quote',contact:'Contact'};
+const TITLES={content:['Website content','Edit your company profile and contact information.'],media:['Media library','Manage your uploaded logo, banner and product photos.'],services:['Manufacturing services','Add, rename and arrange your services.'],sections:['Website sections','Choose what visitors see, and in which order.'],theme:['Appearance','Change the public website colours and font.']};
+const FONT_CHOICES=['Arial','Helvetica','Verdana','Georgia','Tahoma','Trebuchet MS','sans-serif','system-ui'];
+let saved=null,draft=null,order=[],activeTab='content',selected=null,previewReady=false,editEnabled=true,deviceWidth=1440,previewOverrides=new Map(),enquiries=[],previewTimer=0,publishing=false,uploading=false,rawRender=null;
+function element(tag,text,parent,cls){const n=document.createElement(tag);if(text!==undefined&&text!==null)n.textContent=text;if(cls)n.className=cls;if(parent)parent.append(n);return n}
+function btn(parent,text,action,cls='outline',title=''){const b=element('button',text,parent,cls);b.type='button';if(title)b.title=title;b.addEventListener('click',action);return b}
+function toast(msg,error=false){const t=element('div',msg,$('toasts'),'toast'+(error?' error':''));setTimeout(()=>t.remove(),5500)}
+function status(text,kind=''){ $('save-status').textContent=text; $('save-dot').className='dot '+kind; }
+function dirty(){return draft!==null&&JSON.stringify(draft)!==JSON.stringify(saved)}
+function updateStatus(){const changed=dirty();status(publishing?'Publishing…':uploading?'Preparing image…':changed?'Unsaved changes':'All changes saved',changed?'dirty':'ready');$('publish').disabled=!draft||publishing||uploading;$('reset-draft').disabled=!changed||publishing||uploading}
+async function api(url,options={}){const r=await fetch(url,{cache:'no-store',...options});if(!r.ok)throw new Error(r.status===403?'Access denied. Please sign in again.':'Server returned '+r.status);return r.json()}
+function normalise(c){const x=clone(c);x.services=Array.isArray(x.services)?x.services:[];x.gallery=Array.isArray(x.gallery)?x.gallery:[];x.sections=Array.isArray(x.sections)?x.sections:Object.keys(SECTION_LABELS);return x}
+async function init(){
+ try{
+   const c=await api('/api/config');if(!c||typeof c!=='object'||Array.isArray(c))throw Error('Invalid configuration');
+   saved=normalise(c);draft=clone(saved);order=[...new Set([...draft.sections,...Object.keys(SECTION_LABELS)])];
+   renderSidebar();updateStatus();$('frame').src='/';fitCanvas();
+ }catch(e){status('Connection failed','error');$('panel-body').textContent=e.message;$('canvas-loading').textContent='Cannot load the website. Start app.py and reopen /admin.';toast(e.message,true)}
+}
+function changed(){updateStatus();schedulePreview()}
+function setValue(key,value){draft[key]=value;changed()}
+function schedulePreview(){clearTimeout(previewTimer);previewTimer=setTimeout(renderPreview,90)}
+function dismissSelection(){selected=null;$('inspector').hidden=true;highlight()}
+
+/* SECTION 2 — Shared editor inputs and image upload.
+   Images are embedded in config just like previous admin versions; we cap
+   the total encoded request to stay below the Flask 12 MB request limit. */
+function field(parent,label,value,handler,opts={}){
+ const wrap=element('label',null,parent,'field');element('span',label,wrap);
+ let n;
+ if(opts.type==='textarea'){n=element('textarea',null,wrap);n.rows=opts.rows||4}
+ else if(opts.options){n=element('select',null,wrap);for(const v of opts.options)n.add(new Option(v,v));if(value&&!opts.options.includes(value))n.add(new Option(value,value))}
+ else{n=element('input',null,wrap);n.type=opts.type||'text'}
+ n.value=value??'';n.addEventListener('input',()=>handler(n.value));if(opts.hint)element('small',opts.hint,wrap);return n;
+}
+function validImage(v){return /^(data:image\/(png|jpeg|webp|gif);base64,|https?:\/\/|\/(?!\/)|[\w .-]+\.(png|jpg|jpeg|webp|gif)$)/i.test(String(v||'').trim())}
+function isDefaultBanner(v){return !v||/^\.?\/?workshop\.(png|webp)$/i.test(v)}
+function readDataURL(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(Error('Could not read image.'));reader.readAsDataURL(file)})}
+async function prepareImage(file){
+ if(!file||!['image/png','image/jpeg','image/webp'].includes(file.type))throw Error('Choose a PNG, JPEG or WebP image.');
+ if(file.size>30*1024*1024)throw Error('Choose an image below 30 MB.');
+ const original=await readDataURL(file);
+ if(file.size<=1024*1024)return original;
+ // Resize a copy only when needed, retaining the original file on the user's computer.
+ const im=new Image();await new Promise((resolve,reject)=>{im.onload=resolve;im.onerror=()=>reject(Error('Could not decode image.'));im.src=original});
+ const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');if(!ctx)throw Error('Image compression unavailable.');
+ let scale=Math.min(1,3840/Math.max(im.naturalWidth,im.naturalHeight));
+ for(let attempt=0;attempt<8;attempt++){
+   canvas.width=Math.max(1,Math.round(im.naturalWidth*scale));canvas.height=Math.max(1,Math.round(im.naturalHeight*scale));ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(im,0,0,canvas.width,canvas.height);
+   const encoded=canvas.toDataURL('image/webp',Math.max(.55,.87-attempt*.04));
+   if(encoded.startsWith('data:image/webp;')&&encoded.length<1390000)return encoded;
+   scale*=.78;
+ }
+ throw Error('Image remains too large. Please compress it first.');
+}
+function chooseFiles(parent,label,multiple,onFiles){
+ const input=element('input',null,parent);input.type='file';input.accept='image/png,image/jpeg,image/webp';input.multiple=multiple;input.hidden=true;
+ const b=btn(parent,label,()=>input.click(),'outline');
+ input.addEventListener('change',async()=>{const files=Array.from(input.files||[]);input.value='';if(!files.length)return;if(uploading||publishing){toast('Please wait for the current operation.');return}uploading=true;updateStatus();b.disabled=true;try{await onFiles(files)}catch(e){toast(e.message,true)}finally{uploading=false;updateStatus();b.disabled=false}});
+}
+function thumb(parent,url,label){const box=element('div',null,parent,'thumb');if(validImage(url)){const im=element('img',null,box);im.src=url;im.alt=label;im.onerror=()=>{box.replaceChildren();element('span','Image unavailable',box)}}else element('span',label,box);return box}
+function publicThumb(selector){try{return $('frame').contentDocument?.querySelector(selector)?.getAttribute('src')||''}catch{return ''}}
+function mediaCard(parent,key,title,selector){
+ const card=element('article',null,parent,'media-card');element('strong',title,card);
+ const current=key==='image'&&isDefaultBanner(draft.image)?publicThumb(selector):draft[key]||publicThumb(selector);
+ const box=thumb(card,current,'Bundled website image');box.dataset.previewThumb=selector;box.dataset.mediaKey=key;
+ const actions=element('div',null,card,'media-actions');
+ chooseFiles(actions,'Upload image',false,async files=>{setValue(key,await prepareImage(files[0]));renderSidebar();toast('Image added to draft.')});
+ btn(actions,'Use bundled default',()=>{setValue(key,key==='image'?'workshop.png':'');renderSidebar()},'quiet');
+}
+
+/* SECTION 3 — Sidebar content, media, services, section order, theme.
+   These settings map directly to the current index.html render(c) function. */
+function renderSidebar(){
+ if(!draft||activeTab==='enquiries')return;
+ const title=TITLES[activeTab]||TITLES.content;$('panel-title').textContent=title[0];$('panel-subtitle').textContent=title[1];const body=$('panel-body');body.replaceChildren();
+ if(activeTab==='content'){
+   field(body,'Company name',draft.name,v=>setValue('name',v));
+   field(body,'Hero headline',draft.headline,v=>setValue('headline',v),{type:'textarea',rows:3});
+   field(body,'Company introduction',draft.intro,v=>setValue('intro',v),{type:'textarea',rows:4,hint:'Also used in the About section.'});
+   field(body,'Facilities description',draft.facilities,v=>setValue('facilities',v),{type:'textarea',rows:5});
+   element('div','Contact information',body,'group-title');
+   field(body,'Address',draft.address,v=>setValue('address',v),{type:'textarea',rows:3});
+   field(body,'Notification & contact email',draft.email,v=>setValue('email',v),{type:'email'});
+   field(body,'WhatsApp number',draft.phone,v=>setValue('phone',v),{type:'tel',hint:'Include country code, e.g. 91 followed by the 10-digit number.'});
+ }
+ if(activeTab==='media'){
+   mediaCard(body,'logo','Company logo','#brand img');
+   mediaCard(body,'image','Hero / feature photograph','#heroimage');
+   element('div','The supplied four workshop photos are built into the public website. The hero and facility feature share the uploaded banner setting.',body,'mini-note');
+   const bar=element('div',null,body,'row');const heading=element('h3','Product gallery',bar,'grow');heading.style.fontSize='14px';
+   chooseFiles(bar,'+ Upload',true,async files=>{let count=0;for(const f of files){try{draft.gallery.push({title:f.name.replace(/\.[^.]+$/,''),url:await prepareImage(f)});count++}catch(e){toast(f.name+': '+e.message,true)}}if(count){changed();renderSidebar();toast(count+' image(s) added to draft.')}});
+   if(!draft.gallery.length)element('div','No product photographs uploaded.',body,'empty');
+   draft.gallery.forEach((g,i)=>{
+     const card=element('div',null,body,'media-card');thumb(card,g.url,'Image unavailable');
+     field(card,'Caption',g.title||'',v=>{draft.gallery[i].title=v;changed()});
+     const row=element('div',null,card,'media-actions');
+     chooseFiles(row,'Replace',false,async files=>{draft.gallery[i].url=await prepareImage(files[0]);changed();renderSidebar()});
+     const up=btn(row,'↑',()=>moveGallery(i,-1),'outline','Move earlier');up.disabled=i===0;
+     const down=btn(row,'↓',()=>moveGallery(i,1),'outline','Move later');down.disabled=i===draft.gallery.length-1;
+     btn(row,'Delete',()=>{draft.gallery.splice(i,1);dismissSelection();changed();renderSidebar()},'danger');
+   });
+ }
+ if(activeTab==='services'){
+   draft.services.forEach((s,i)=>{
+     const card=element('div',null,body,'list-item'),row=element('div',null,card,'row');
+     const input=element('input',null,row,'grow');input.type='text';input.value=s;input.setAttribute('aria-label','Service '+(i+1));input.addEventListener('input',()=>{draft.services[i]=input.value;changed()});
+     btn(row,'×',()=>{draft.services.splice(i,1);dismissSelection();changed();renderSidebar()},'icon-btn danger','Delete service');
+     const buttons=element('div',null,card,'media-actions');const up=btn(buttons,'↑ Move up',()=>moveService(i,-1));up.disabled=i===0;const down=btn(buttons,'↓ Move down',()=>moveService(i,1));down.disabled=i===draft.services.length-1;
+   });
+   btn(body,'+ Add service',()=>{draft.services.push('New service');changed();renderSidebar()},'primary').style.width='100%';
+   element('div','Service titles are editable. Descriptions for the original services are supplied by the public website; custom titles use its default description.',body,'mini-note');
+ }
+ if(activeTab==='sections'){
+   for(const [i,key] of order.entries()){
+     const row=element('div',null,body,'section-row');const check=element('input',null,row);check.type='checkbox';check.checked=draft.sections.includes(key);check.setAttribute('aria-label','Show '+(SECTION_LABELS[key]||key));check.onchange=()=>{const visible=new Set(draft.sections);check.checked?visible.add(key):visible.delete(key);draft.sections=order.filter(s=>visible.has(s));dismissSelection();changed()};
+     element('span',SECTION_LABELS[key]||key,row,'section-name');
+     const u=btn(row,'↑',()=>moveSection(i,-1),'outline','Move section up');u.disabled=i===0;
+     const d=btn(row,'↓',()=>moveSection(i,1),'outline','Move section down');d.disabled=i===order.length-1;
+   }
+   element('div','Navigation links follow the visible sections. Clicking a section in the website preview opens its corresponding settings.',body,'mini-note');
+ }
+ if(activeTab==='theme'){
+   colorField(body,'Accent colour','accent','#16498b');
+   colorField(body,'Background colour','background','#f5f7fa');
+   field(body,'Website font',draft.font||'Arial',v=>setValue('font',v),{options:FONT_CHOICES});
+   btn(body,'Use Corporate Engineering palette',()=>{draft.accent='#16498b';draft.background='#f5f7fa';draft.font='Arial';changed();renderSidebar()},'outline').style.width='100%';
+   element('div','Colours and font are applied through the existing public theme. The navy structural areas remain part of the corporate layout.',body,'mini-note');
+ }
+}
+function colorField(parent,label,key,fallback){const wrap=element('div',null,parent,'field');element('span',label,wrap);const row=element('div',null,wrap,'row');const color=element('input',null,row);color.type='color';color.value=/^#[0-9a-f]{6}$/i.test(draft[key])?draft[key]:fallback;const text=element('input',null,row);text.type='text';text.value=color.value;text.setAttribute('aria-label',label);color.setAttribute('aria-label',label+' picker');color.oninput=()=>{text.value=color.value;setValue(key,color.value)};text.oninput=()=>{if(/^#[0-9a-f]{6}$/i.test(text.value)){color.value=text.value;setValue(key,text.value)}}}
+function moveGallery(i,delta){const j=i+delta;if(j<0||j>=draft.gallery.length)return;[draft.gallery[i],draft.gallery[j]]=[draft.gallery[j],draft.gallery[i]];dismissSelection();changed();renderSidebar()}
+function moveService(i,delta){const j=i+delta;if(j<0||j>=draft.services.length)return;[draft.services[i],draft.services[j]]=[draft.services[j],draft.services[i]];dismissSelection();changed();renderSidebar()}
+function moveSection(i,delta){const j=i+delta;if(j<0||j>=order.length)return;[order[i],order[j]]=[order[j],order[i]];const visible=new Set(draft.sections);draft.sections=order.filter(s=>visible.has(s));dismissSelection();changed();renderSidebar()}
+function showTab(tab){
+ activeTab=tab;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));
+ const enq=tab==='enquiries';$('editor').hidden=enq;$('enquiry-work').hidden=!enq;$('shell').classList.toggle('wide',enq);dismissSelection();
+ if(enq){loadEnquiries()}else{renderSidebar();requestAnimationFrame(fitCanvas)}
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+$('sidebar-toggle').onclick=()=>{if(activeTab==='enquiries')showTab('content');else $('shell').classList.toggle('wide');requestAnimationFrame(fitCanvas)};
+$('sidebar-close').onclick=()=>{$('shell').classList.add('wide');requestAnimationFrame(fitCanvas)};
+$('expand-preview').onclick=()=>{$('shell').classList.toggle('wide');dismissSelection();requestAnimationFrame(fitCanvas)};
+
+/* SECTION 4 — Real website preview. We reuse index.html's render(c).
+   This keeps the exact Corporate Engineering layout and prevents the old
+   editor from replacing the service cards with simplified HTML. */
+function fitCanvas(){
+ const canvas=$('canvas'),viewport=$('viewport'),frame=$('frame');if(canvas.clientWidth===0||canvas.clientHeight===0)return;
+ const cs=getComputedStyle(canvas),aw=canvas.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-2,ah=canvas.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-2;
+ const scale=Math.min(1,Math.max(.1,aw/deviceWidth));frame.style.width=deviceWidth+'px';frame.style.height=Math.max(100,ah/scale)+'px';frame.style.transform='scale('+scale+')';viewport.style.width=Math.floor(deviceWidth*scale+2)+'px';viewport.style.height=Math.floor(ah+2)+'px';$('canvas-meta').textContent=deviceWidth+' px · '+Math.round(scale*100)+'%';
+}
+new ResizeObserver(fitCanvas).observe($('canvas'));
+document.querySelectorAll('[data-width]').forEach(b=>b.onclick=()=>{deviceWidth=Number(b.dataset.width);document.querySelectorAll('[data-width]').forEach(x=>x.classList.toggle('active',x===b));fitCanvas();highlight()});
+$('frame').addEventListener('load',()=>{
+ if(!draft||$('frame').getAttribute('src')==='about:blank')return;
+ try{
+   const win=$('frame').contentWindow,doc=$('frame').contentDocument;
+   if(typeof win.render!=='function')throw Error('The new Corporate Engineering index.html is required.');
+   rawRender=win.render.bind(win);previewReady=true;
+   // Route a late /api/config completion through the draft renderer too.
+   win.render=()=>renderPreview();installPreviewEvents(doc);$('canvas-loading').hidden=true;renderPreview();fitCanvas();
+ }catch(e){previewReady=false;$('canvas-loading').hidden=false;$('canvas-loading').textContent=e.message;toast(e.message,true)}
+});
+function renderPreview(){
+ if(!previewReady||!draft||!rawRender)return;
+ try{
+   const win=$('frame').contentWindow,doc=$('frame').contentDocument,y=win.scrollY;
+   rawRender(clone(draft));
+   // Preview-only overrides never mutate the public config.
+   for(const [selector,style] of previewOverrides){const node=doc.querySelector(selector);if(node)Object.assign(node.style,style)}
+   win.scrollTo({top:y,left:0,behavior:'instant'});installPreviewStyle(doc);highlight();syncDefaultThumbs();
+ }catch(e){console.error(e);toast('Preview could not render. '+e.message,true)}
+}
+function syncDefaultThumbs(){
+ document.querySelectorAll('[data-preview-thumb]').forEach(box=>{const key=box.dataset.mediaKey;if(key==='logo'&&draft.logo||key==='image'&&!isDefaultBanner(draft.image))return;const src=publicThumb(box.dataset.previewThumb);if(src&&box.querySelector('img')?.getAttribute('src')!==src){box.replaceChildren();const im=element('img',null,box);im.src=src;im.alt='Bundled website image'}});
+}
+function installPreviewStyle(doc){
+ let style=doc.getElementById('studio-preview-style');if(!style){style=doc.createElement('style');style.id='studio-preview-style';doc.head.append(style)}
+ style.textContent=editEnabled?'[data-studio-edit]{cursor:pointer!important;outline-offset:3px}[data-studio-edit]:hover{outline:2px dashed #307bdc!important}[data-studio-selected]{outline:3px solid #307bdc!important;outline-offset:3px!important}html{scroll-behavior:auto!important}':'html{scroll-behavior:auto!important}';
+ doc.querySelectorAll('#brand,#headline,#intro,#heroimage,#about p,#infrastructure .facility-photo img,#infrastructure .facility-copy p,#services .tile h3,#portfolio .tile img,#portfolio .tile p,#contact .contact-panel p,#contact .contact-panel a,#facility-photos img,h2').forEach(n=>n.setAttribute('data-studio-edit',''));
+}
+function installPreviewEvents(doc){
+ // Capture all clicks/submits in the iframe; preview must not send real
+ // RFQs, WhatsApp messages, or navigate away from the local website.
+ doc.addEventListener('submit',e=>{e.preventDefault();e.stopImmediatePropagation();toast('Form submission is disabled in draft preview.')},true);
+ doc.addEventListener('click',e=>{
+   const target=e.target;
+   if(editEnabled){const hit=describeElement(target,doc);if(hit){e.preventDefault();e.stopImmediatePropagation();openInspector(hit);return}}
+   const a=target.closest('a');if(a){const href=a.getAttribute('href')||'';e.preventDefault();e.stopImmediatePropagation();if(href.startsWith('#')){const id=href.slice(1);if(id)doc.getElementById(id)?.scrollIntoView({behavior:'smooth'});else doc.defaultView.scrollTo(0,0)}else toast('External links open only on the published website.');return}
+   if(target.closest('button,input[type=file]')||target.closest('img[data-zoom],#heroimage')){e.preventDefault();e.stopImmediatePropagation()}
+ },true);
+ doc.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('a,button,img[data-zoom],#heroimage')){e.preventDefault();e.stopImmediatePropagation()}},true);
+}
+function describeElement(t,doc){
+ const hit=selector=>t.closest(selector);
+ const item=(key,label,selector,kind='text',index=null)=>({key,label,selector,kind,index});
+ if(hit('#brand'))return item('logo','Company logo','#brand img','image');
+ if(hit('#headline'))return item('headline','Hero headline','#headline');
+ if(hit('#intro'))return item('intro','Hero introduction','#intro');
+ if(hit('#heroimage'))return item('image','Hero photograph','#heroimage','image');
+ if(hit('#about p'))return item('intro','About introduction','#about p');
+ if(hit('#infrastructure .facility-copy p'))return item('facilities','Facilities description','#infrastructure .facility-copy p');
+ if(hit('#infrastructure .facility-photo img'))return item('image','Facility feature photograph','#infrastructure .facility-photo img','image');
+ let node=hit('#services .tile h3');if(node){const i=[...doc.querySelectorAll('#services .tile h3')].indexOf(node);return item('services','Service title','#services .tile:nth-child('+(i+1)+') h3','text',i)}
+ node=hit('#portfolio .tile img,#portfolio .tile p');if(node){
+   const tile=node.closest('.tile'),i=[...doc.querySelectorAll('#portfolio .tile')].indexOf(tile);
+   const visible=draft.gallery.map((g,index)=>({g,index})).filter(x=>validImage(x.g.url));const index=visible[i]?.index;
+   if(index!==undefined)return item('gallery',node.tagName==='IMG'?'Product photograph':'Product caption','#portfolio .tile:nth-child('+(i+1)+') '+(node.tagName==='IMG'?'img':'p'),node.tagName==='IMG'?'image':'text',index)
+ }
+ if(hit('#contact .contact-panel a[href^="mailto:"]'))return item('email','Contact email','#contact .contact-panel a[href^="mailto:"]');
+ if(hit('#contact .contact-panel a[href^="tel:"]'))return item('phone','WhatsApp / phone','#contact .contact-panel a[href^="tel:"]');
+ if(hit('#contact .contact-panel p:first-child'))return item('address','Company address','#contact .contact-panel p:first-child');
+ node=hit('#facility-photos img');if(node){const i=[...doc.querySelectorAll('#facility-photos img')].indexOf(node);return item(null,'Bundled workshop photograph','#facility-photos .photo-card:nth-child('+(i+1)+') img','image')}
+ node=hit('section h2');if(node){const section=node.closest('section');return item(null,'Section heading','#'+section.id+' h2','text')}
+ return null;
+}
+function selectedNode(){try{return selected&&$('frame').contentDocument?.querySelector(selected.selector)}catch{return null}}
+function highlight(){try{const doc=$('frame').contentDocument;doc.querySelectorAll('[data-studio-selected]').forEach(n=>n.removeAttribute('data-studio-selected'));if(editEnabled&&selected)selectedNode()?.setAttribute('data-studio-selected','')}catch{}}
+function openInspector(hit){
+ selected=hit;$('inspector').hidden=false;$('inspector-title').textContent=hit.label;const body=$('inspector-body');body.replaceChildren();highlight();
+ const node=selectedNode(),key=hit.key;
+ if(hit.kind==='image'){
+   thumb(body,node?.getAttribute('src')||'','Selected photograph');
+   if(key){chooseFiles(body,'Replace image',false,async files=>{
+      const url=await prepareImage(files[0]);if(key==='gallery')draft.gallery[hit.index].url=url;else draft[key]=url;changed();renderSidebar();renderPreview();if(selected===hit)openInspector(hit);toast('Image added to draft.');
+   });if(key==='logo'||key==='image')btn(body,'Restore supplied image',()=>{draft[key]=key==='image'?'workshop.png':'';changed();renderSidebar();renderPreview();openInspector(hit)},'quiet')}
+   else element('div','This workshop photograph is embedded in index.html. It cannot be replaced permanently from this admin file alone.',body,'mini-note');
+ }else if(key){
+   const val=key==='gallery'?draft.gallery[hit.index]?.title:key==='services'?draft.services[hit.index]:draft[key];
+   field(body,'Text',val,v=>{if(key==='gallery')draft.gallery[hit.index].title=v;else if(key==='services')draft.services[hit.index]=v;else draft[key]=v;changed();renderSidebar()},{type:'textarea',rows:3});
+ }else element('div','This heading is fixed in the public website file. Its size can be adjusted for preview only.',body,'mini-note');
+ // The current index.html understands saved text/images/theme, not
+ // individual pixel sizes. Explicitly label these sliders as preview-only.
+ element('div','Preview-only sizing — not saved to the public website.',body,'preview-only');
+ const wrap=element('label',null,body,'field');const caption=element('span',hit.kind==='image'?'Image scale':'Font size',wrap);
+ const range=element('input',null,wrap);range.type='range';
+ const current=previewOverrides.get(hit.selector)||{};
+ if(hit.kind==='image'){range.min='40';range.max='150';range.step='5';range.value=current.transform?Math.round(Number(current.transform.match(/scale\(([^)]+)\)/)?.[1]||1)*100):100}
+ else{range.min='12';range.max='100';range.step='1';range.value=parseFloat(current.fontSize||($('frame').contentWindow.getComputedStyle(node).fontSize))||24}
+ const updateCaption=()=>caption.textContent=(hit.kind==='image'?'Image scale: ':'Font size: ')+range.value+(hit.kind==='image'?'%':' px');updateCaption();
+ range.oninput=()=>{updateCaption();const style=hit.kind==='image'?{transform:'scale('+(Number(range.value)/100)+')'}:{fontSize:range.value+'px'};previewOverrides.set(hit.selector,style);const n=selectedNode();if(n)Object.assign(n.style,style)};
+ btn(body,'Reset preview size',()=>{previewOverrides.delete(hit.selector);renderPreview();openInspector(hit)},'quiet');
+ element('p','Close × to return to the full-height canvas.',body,'inspector-tip');
+}
+$('inspector-close').onclick=dismissSelection;
+$('refresh-preview').onclick=()=>{if(!draft)return;dismissSelection();previewReady=false;rawRender=null;$('canvas-loading').hidden=false;$('canvas-loading').textContent='Refreshing the draft…';$('frame').src='/?studio='+Date.now()};
+$('edit-toggle').onclick=()=>{editEnabled=!editEnabled;$('edit-toggle').textContent=editEnabled?'Edit on':'Edit off';$('edit-toggle').setAttribute('aria-pressed',String(editEnabled));dismissSelection();if(previewReady)installPreviewStyle($('frame').contentDocument)};
+
+/* SECTION 5 — Publish. No new backend route or DB is required. */
+$('publish').onclick=async()=>{
+ if(!draft||publishing||uploading)return;
+ try{
+   if(!String(draft.name||'').trim())throw Error('Company name cannot be empty.');
+   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(draft.email||'')))throw Error('Enter a valid contact email.');
+   const phone=String(draft.phone||'').replace(/[^0-9]/g,'');if(!/^\d{10,15}$/.test(phone))throw Error('Enter a WhatsApp number with country code.');
+   // Freeze the payload before the request, preserving any edits made during saving.
+   const payload={...clone(draft),phone};const body=JSON.stringify(payload);
+   if(new Blob([body]).size>10*1024*1024)throw Error('Saved images exceed 10 MB. Remove or compress some gallery images.');
+   publishing=true;updateStatus();await api('/api/admin/config',{method:'POST',headers,body});
+   // Only mark the exact sent snapshot as published.
+   saved=clone(payload);if(draft.phone===payload.phone||String(draft.phone).replace(/[^0-9]/g,'')===phone)draft.phone=phone;
+   toast('Website published successfully.');renderSidebar();schedulePreview();
+ }catch(e){toast('Publish failed: '+e.message,true)}finally{publishing=false;updateStatus()}
+};
+$('reset-draft').onclick=()=>{if(dirty()&&confirm('Discard all unsaved website changes?')){draft=clone(saved);order=[...new Set([...draft.sections,...Object.keys(SECTION_LABELS)])];previewOverrides.clear();dismissSelection();renderSidebar();changed();toast('Draft restored to last published settings.')}};
+window.addEventListener('beforeunload',e=>{if(dirty()){e.preventDefault();e.returnValue=''}});
+
+/* SECTION 6 — Existing enquiry records, drawing retrieval, status & CSV. */
+const STATUSES=['New','In progress','Closed'];
+async function loadEnquiries(){
+ $('enquiry-list').replaceChildren(element('div','Loading enquiries…',null,'empty'));
+ try{const r=await api('/api/admin/enquiries');if(!Array.isArray(r))throw Error('Invalid enquiry response');enquiries=r;renderEnquiries()}
+ catch(e){$('enquiry-list').replaceChildren(element('div','Could not load enquiries: '+e.message,null,'empty'));toast(e.message,true)}
+}
+function viewRecords(){const q=$('enquiry-search').value.trim().toLowerCase(),s=$('enquiry-filter').value;return enquiries.filter(r=>(!s||r.status===s)&&(!q||Object.values(r).some(v=>String(v??'').toLowerCase().includes(q))))}
+function renderEnquiries(){
+ const metrics=$('metrics');metrics.replaceChildren();
+ for(const [label,n] of [['Total',enquiries.length],...STATUSES.map(s=>[s,enquiries.filter(x=>x.status===s).length])]){const card=element('div',null,metrics,'metric');element('span',label,card);element('strong',n,card)}
+ const root=$('enquiry-list');root.replaceChildren();const records=viewRecords();if(!records.length){element('div','No enquiries match your filters.',root,'empty');return}
+ const table=element('table',null,root);const thead=element('thead',null,table),head=element('tr',null,thead);for(const title of ['Customer','Service / requirement','Contact','Status','Drawing','Details'])element('th',title,head);
+ const tbody=element('tbody',null,table);for(const r of records){
+   const tr=element('tr',null,tbody),customer=element('td',null,tr);element('strong',r.Name||'—',customer);element('small',r.Company||'',customer);
+   const service=element('td',null,tr);element('strong',r.Service||'—',service);element('small',(r.Details||'').slice(0,100),service);
+   const contact=element('td',null,tr);element('div',r.Email||'—',contact);element('small',r.Phone||'',contact);
+   const statusCell=element('td',null,tr),s=element('select',null,statusCell);for(const v of STATUSES)s.add(new Option(v,v));s.value=r.status||'New';s.setAttribute('aria-label','Enquiry status');
+   s.onchange=async()=>{const old=r.status;s.disabled=true;try{await api('/api/admin/status',{method:'POST',headers,body:JSON.stringify({id:r.id,status:s.value})});r.status=s.value;renderEnquiries();toast('Enquiry status updated.')}catch(e){s.value=old||'New';toast(e.message,true)}finally{s.disabled=false}};
+   const drawing=element('td',null,tr);if(r.attachment){const a=element('a','Download ↓',drawing,'btn outline');a.href='/admin/drawing/'+encodeURIComponent(r.attachment)}else element('small','None',drawing);
+   btn(element('td',null,tr),'View',()=>detail(r));
+ }
+}
+function detail(r){
+ const body=$('detail-content');body.replaceChildren();const grid=element('div',null,body,'detail-grid');
+ for(const [k,v] of Object.entries(r)){if(k==='attachment')continue;const cell=element('div',null,grid);element('small',k,cell);element('div',String(v??'—'),cell)}
+ if(r.attachment){const a=element('a','Download technical drawing ↓',body,'btn primary');a.href='/admin/drawing/'+encodeURIComponent(r.attachment)}
+ $('enquiry-detail').showModal();
+}
+$('detail-close').onclick=()=>$('enquiry-detail').close();
+$('refresh-enquiries').onclick=loadEnquiries;$('enquiry-search').oninput=renderEnquiries;$('enquiry-filter').onchange=renderEnquiries;
+$('export-enquiries').onclick=()=>{
+ const rows=viewRecords();if(!rows.length){toast('No enquiries to export.');return}
+ const keys=[...new Set(rows.flatMap(r=>Object.keys(r)))];
+ const csvCell=x=>'"'+String(x??'').replace(/^[\t\r\n =+@-]/,"'$&").replaceAll('"','""')+'"';
+ const csv='\uFEFF'+[keys.map(csvCell).join(','),...rows.map(r=>keys.map(k=>csvCell(r[k])).join(','))].join('\r\n');
+ const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=element('a');a.href=url;a.download='shruti-enquiries.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+init();
+</script>
+</body>
+</html>
